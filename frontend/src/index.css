@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --farm-green: #2e7d32;
+  --crop-green: #558b2f;
+  --earth-brown: #795548;
+  --soil-dark: #5d4037;
+  --wheat-gold: #f9a825;
+  --rice-beige: #d7ccc8;
+  --field-green: #7cb342;
+  --sky-blue: #81d4fa;
+  --neon-green: #86efac;
+  --neon-emerald: #66d17a;
+  --glass-border: rgba(124,179,66,0.18);
+  --card-accent: linear-gradient(135deg, rgba(139,195,74,0.12), rgba(255,235,59,0.06));
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-gradient-start: rgba(76, 175, 80, 0.08);
+  --bg-gradient-mid: rgba(139, 195, 74, 0.06);
+  --bg-gradient-end: #1a1a1a;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Poppins", sans-serif;
+  background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 50%, #fff8e1 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(85, 139, 47, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(121, 85, 72, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(139, 195, 74, 0.02) 50px, rgba(139, 195, 74, 0.02) 100px),
+    repeating-linear-gradient(-45deg, transparent, transparent 50px, rgba(205, 220, 57, 0.02) 50px, rgba(205, 220, 57, 0.02) 100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark body {
+  background: linear-gradient(135deg, #1a1a1a, #2d3436);
+  color: #f9fafb;
+}
+
+.dark body::before {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(76, 175, 80, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 195, 74, 0.08) 0%, transparent 50%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+/* Glass Panel Styles - Farm Theme */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(139, 195, 74, 0.2);
+  box-shadow: 0 8px 32px rgba(109, 76, 65, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(31, 41, 55, 0.8);
+  border: 2px solid rgba(139, 195, 74, 0.15);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 2px solid rgba(85, 139, 47, 0.25);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(121, 85, 72, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #558b2f, #7cb342, #558b2f);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Futuristic accents */
+.logo-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.leaf-logo {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 30%, rgba(134,239,172,0.18), transparent 30%), linear-gradient(135deg, var(--farm-green), var(--field-green));
+  box-shadow: 0 6px 18px rgba(102,209,122,0.18), 0 1px 4px rgba(0,0,0,0.08) inset;
+  color: white;
+}
+
+.neon-outline {
+  box-shadow: 0 0 18px rgba(102,209,122,0.12), 0 0 48px rgba(134,239,172,0.06);
+  border: 1px solid var(--glass-border);
+}
+
+.seedling-deco {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 84px;
+  height: 84px;
+  opacity: 0.12;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+@keyframes sprout {
+  0% { transform: scale(0.92) translateY(6px); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.sprout-anim {
+  animation: sprout 1s ease-out both;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.98);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(121, 85, 72, 0.18);
+  border-color: rgba(85, 139, 47, 0.4);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.dark .glass-card {
+  background: rgba(31, 41, 55, 0.7);
+  border: 2px solid rgba(139, 195, 74, 0.2);
+}
+
+.dark .glass-card:hover {
+  background: rgba(31, 41, 55, 0.85);
+  border-color: rgba(139, 195, 74, 0.3);
+}
+
+/* Page Animation */
+.page-animate {
+  animation: fadeUp 0.5s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Modern Input Styles - Farm Theme */
+.input-modern {
+  @apply w-full px-4 py-3 rounded-2xl border-2 border-green-200 bg-white/90 backdrop-blur-sm
+    focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-400
+    transition-all duration-300 text-gray-800 placeholder-gray-400;
+  box-shadow: 0 2px 8px rgba(139, 195, 74, 0.08);
+}
+
+.input-modern:focus {
+  box-shadow: 0 4px 16px rgba(139, 195, 74, 0.15);
+}
+
+.dark .input-modern {
+  @apply border-green-700 bg-gray-800/80 text-white placeholder-gray-500;
+}
+
+/* Button Styles - Farm Theme */
+.btn-primary {
+  @apply px-6 py-3 rounded-2xl bg-gradient-to-r from-green-600 to-green-500 text-white font-semibold
+    shadow-lg hover:shadow-xl hover:from-green-500 hover:to-green-400 active:scale-95
+    transition-all duration-300 transform;
+  box-shadow: 0 4px 16px rgba(139, 195, 74, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 24px rgba(139, 195, 74, 0.4);
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-semibold
+    shadow-lg hover:shadow-xl hover:from-amber-500 hover:to-yellow-400 active:scale-95
+    transition-all duration-300 transform;
+  box-shadow: 0 4px 16px rgba(249, 168, 37, 0.3);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 6px 24px rgba(249, 168, 37, 0.4);
+}
+
+.btn-ghost {
+  @apply px-6 py-3 rounded-2xl bg-green-50 text-green-700 font-semibold border-2 border-green-200
+    hover:bg-green-100 hover:border-green-300 active:scale-95 transition-all duration-300 transform;
+}
+
+.dark .btn-ghost {
+  @apply bg-gray-800 text-green-400 border-green-700 hover:bg-gray-700 hover:border-green-600;
+}
+
+/* Floating Label Input */
+.floating-label-group {
+  position: relative;
+}
+
+.floating-label-group input {
+  @apply w-full px-4 pt-6 pb-2 rounded-2xl border border-gray-200 bg-white/80 backdrop-blur-sm
+    focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent
+    transition-all duration-300;
+}
+
+.floating-label-group label {
+  @apply absolute left-4 top-4 text-gray-400 transition-all duration-300 pointer-events-none;
+}
+
+.floating-label-group input:focus + label,
+.floating-label-group input:not(:placeholder-shown) + label {
+  @apply text-xs top-2 text-emerald-600;
+}
+
+/* Status Badges */
+.badge-success {
+  @apply px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800;
+}
+
+.badge-danger {
+  @apply px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800;
+}
+
+.dark .badge-success {
+  @apply bg-green-900/50 text-green-300;
+}
+
+.dark .badge-warning {
+  @apply bg-yellow-900/50 text-yellow-300;
+}
+
+.dark .badge-danger {
+  @apply bg-red-900/50 text-red-300;
+}
+
+/* Gradient Background - Farm Theme */
+.gradient-bg {
+  background: linear-gradient(135deg, #7cb342 0%, #8bc34a 50%, #cddc39 100%);
+}
+
+.farm-pattern-bg {
+  background-color: #f5f3e8;
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(139, 195, 74, 0.05) 35px, rgba(139, 195, 74, 0.05) 70px),
+    repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(205, 220, 57, 0.05) 35px, rgba(205, 220, 57, 0.05) 70px);
+}
+
+/* Wheat field pattern */
+.wheat-pattern {
+  background-image: 
+    repeating-linear-gradient(90deg, rgba(249, 168, 37, 0.03) 0px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(0deg, rgba(249, 168, 37, 0.03) 0px, transparent 1px, transparent 20px);
+}
+
+/* Soil texture */
+.soil-texture {
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(109, 76, 65, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(141, 110, 99, 0.03) 0%, transparent 50%);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7cb342, #8bc34a);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #689f38, #7cb342);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+/* Mobile Bottom Navigation */
+@media (max-width: 768px) {
+  .mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-gray-200
+      flex justify-around items-center py-2 z-50;
+  }
+
+  .dark .mobile-nav {
+    @apply bg-gray-900/90 border-gray-800;
+  }
+}
