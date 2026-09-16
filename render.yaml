@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: agrilink-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://agrilink-frontend.onrender.com
+      - key: ADMIN_INVITE_CODE
+        value: agrilink-admin-2026
+
+  - type: static
+    name: agrilink-frontend
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        value: https://agrilink-backend.onrender.com
